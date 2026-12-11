@@ -1,0 +1,169 @@
+/* ==========================================================================
+   Quick Sort Benchmark — tema merah minimalis
+   Warna & tipografi dasar diatur di .streamlit/config.toml.
+   File ini hanya menambah detail: hero, kartu, dan hover halus.
+   Skala spacing: 0.5rem · 1rem · 1.5rem · 2.5rem
+   ========================================================================== */
+
+:root {
+  --red-900: #7F1D1D;
+  --red-800: #991B1B;
+  --red-700: #B91C1C;
+  --red-100: #FBE9E9;
+  --red-50:  #FBF7F7;
+  --ink:     #1C1917;
+  --muted:   #57534E;   /* kontras 7,4:1 di atas putih */
+  --line:    #EDE4E3;
+  --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.04);
+  --shadow-md: 0 8px 24px rgba(127, 29, 29, 0.08);
+  --ease: 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 2.5rem 2.5rem 2rem;
+  margin-bottom: 1.5rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--red-900) 0%, var(--red-700) 100%);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-md);
+}
+.hero::after {               /* aksen lingkaran halus di pojok */
+  content: "";
+  position: absolute;
+  right: -80px;
+  top: -80px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+}
+.hero .eyebrow {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hero h1 {
+  margin: 0;
+  padding: 0;
+  color: #FFFFFF;
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.hero p {
+  max-width: 46rem;
+  margin: 0.5rem 0 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ---------- Kartu metrik (Beranda) ---------- */
+.st-key-kpis [data-testid="stMetric"] {
+  padding: 1rem 1.25rem;
+  background: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--ease), box-shadow var(--ease),
+              border-color var(--ease);
+}
+.st-key-kpis [data-testid="stMetric"]:hover {
+  transform: translateY(-2px);
+  border-color: #F3C9C9;
+  box-shadow: var(--shadow-md);
+}
+.st-key-kpis [data-testid="stMetricLabel"] p {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Panel berbingkai ---------- */
+[class*="st-key-panel"] {
+  padding: 1.5rem;
+  background: #FFFFFF;
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+[class*="st-key-panel"]:hover {
+  border-color: #F3C9C9;
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- Tombol ---------- */
+.stButton button,
+.stDownloadButton button {
+  font-weight: 600;
+  transition: background-color var(--ease), border-color var(--ease),
+              box-shadow var(--ease), transform var(--ease);
+}
+.stButton button:hover,
+.stDownloadButton button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(185, 28, 28, 0.18);
+}
+.stButton button:active,
+.stDownloadButton button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+.st-key-run_btn button:hover {
+  background-color: var(--red-800);
+  border-color: var(--red-800);
+}
+
+/* ---------- Tab ---------- */
+button[data-baseweb="tab"] {
+  padding: 0.5rem 1rem;
+  border-radius: 8px 8px 0 0;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color var(--ease), background-color var(--ease);
+}
+button[data-baseweb="tab"]:hover {
+  color: var(--red-700);
+  background-color: var(--red-50);
+}
+button[data-baseweb="tab"][aria-selected="true"] {
+  color: var(--red-700);
+  font-weight: 600;
+}
+
+/* ---------- Expander ---------- */
+[data-testid="stExpander"] summary {
+  transition: color var(--ease), background-color var(--ease);
+}
+[data-testid="stExpander"] summary:hover {
+  color: var(--red-700);
+  background-color: var(--red-50);
+}
+
+/* ---------- Tabel & grafik ---------- */
+[data-testid="stDataFrame"],
+[data-testid="stPlotlyChart"] {
+  border-radius: 10px;
+  transition: box-shadow var(--ease);
+}
+[data-testid="stDataFrame"]:hover,
+[data-testid="stPlotlyChart"]:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- Teks pendukung ---------- */
+[data-testid="stCaptionContainer"] {
+  color: var(--muted);
+}
+
+/* Hormati preferensi pengguna yang mematikan animasi */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; transform: none !important; }
+}
