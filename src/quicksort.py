@@ -61,3 +61,20 @@ def quicksort_recursive(a, pivot="last", seed=42):
 
     _quicksort(0, len(a) - 1, 1)
     return stats
+def quicksort_iterative(a, pivot="last", seed=42):
+    """Quick Sort iteratif memakai stack eksplisit (list Python)."""
+    stats = SortStats()
+    rng = random.Random(seed)
+    stack = [(0, len(a) - 1)]  # stack berisi pasangan (low, high)
+
+    while stack:
+        if len(stack) > stats.max_depth:
+            stats.max_depth = len(stack)
+        low, high = stack.pop()
+        if low >= high:
+            continue
+        p = partition(a, low, high, stats, pivot, rng)
+        # kanan di-push dulu agar kiri diproses lebih dulu (sama seperti rekursif)
+        stack.append((p + 1, high))
+        stack.append((low, p - 1))
+    return stats
