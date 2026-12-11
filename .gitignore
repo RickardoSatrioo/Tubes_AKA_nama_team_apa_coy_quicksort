@@ -1,0 +1,14 @@
+# Lingkungan Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Dataset asli
+data/creditcard.csv
+*.zip
+
+# Rahasia 
+.streamlit/secrets.toml
+.DS_Store
+Thumbs.db
