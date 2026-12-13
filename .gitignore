@@ -12,3 +12,5 @@ data/creditcard.csv
 .streamlit/secrets.toml
 .DS_Store
 Thumbs.db
+# Dokumen lokal (screenshot, laporan) tidak diunggah ke GitHub
+docs/
