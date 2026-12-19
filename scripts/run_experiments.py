@@ -1,4 +1,4 @@
-"""Menjalankan seluruh eksperimen E1-E6 untuk laporan.
+"""Menjalankan seluruh eksperimen E1-E7 untuk laporan.
 
 Hasil disimpan di folder results/:
   - E*_*.csv   : tabel hasil tiap eksperimen
@@ -43,6 +43,8 @@ EXPERIMENTS = [
      "reversed", "last", WORST, 3, 100_000),
     ("E6", "terurut_random", "Data terurut, pivot acak",
      "sorted", "random", STANDARD, 5, None),
+    ("E7", "terurut_middle", "Data terurut, pivot elemen tengah",
+     "sorted", "middle", STANDARD, 5, None),
 ]
 
 COLORS = {"iterative": "#B91C1C", "recursive": "#44403C"}
